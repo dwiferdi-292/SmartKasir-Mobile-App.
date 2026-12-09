@@ -1,0 +1,128 @@
+================================================================================
+DATA LENGKAP UNTUK MELENGKAPI LAPORAN MODUL 5 (KIRIM FILE INI KE CLAUDE AI)
+================================================================================
+Praktikan   : Muchammad Dwi Ferdi Ilham Arifin
+NIM         : 202310370311292
+Kelas       : PKPL - B (Software Quality Assurance)
+Tanggal Run : 2026-12-09
+SUT         : SmartKasir (Point of Sale System) - http://localhost/SMARTKASIR
+
+--------------------------------------------------------------------------------
+BAGIAN A: KONFIRMASI PENCOCOKAN DENGAN DOKUMEN MODUL 2 (TDS - SMARTKASIR)
+--------------------------------------------------------------------------------
+1. Nama resmi FS-006 di Modul 2 adalah "FS-006 - Stock Management & Session"
+   (mencakup RQ-011 Quick Restock/Mutasi Stok dan RQ-012 Logout/Penutupan Sesi).
+   -> Gunakan satu nama resmi: "FS-006 (Stock Management & Session)" di semua tabel.
+2. TCond-005 (RQ-005, FS-003: produk stok habis / stok = 0 diblokir masuk keranjang)
+   -> SUDAH DITAMBAHKAN sebagai test ke-7 di 02_pos_catalog_cart_checkout.cy.js (TC-POS-07).
+3. TCond-009 (RQ-010, FS-005: lihat riwayat pemesanan & cetak ulang struk / reprint)
+   -> SUDAH DILENGKAPI dengan test khusus cetak ulang struk (TC-ORD-02) di 03_orders_stock_and_admin.cy.js.
+4. TCond-011 (FS-006: menekan tombol Keluar/Logout) dipetakan ke RQ-012 -> BENAR (100% sesuai Modul 2).
+
+--------------------------------------------------------------------------------
+BAGIAN B: METADATA REPO, KODE SUMBER 1-3, TANGGAL, & PLACEHOLDER LINK
+--------------------------------------------------------------------------------
+- Tanggal Eksekusi       : 2026-12-09
+- Link Repo GitHub       : https://github.com/dwiferdi-292/SmartKasir-Mobile-App. (branch: testing)
+- Link Kode Sumber 1     : https://github.com/dwiferdi-292/SmartKasir-Mobile-App./blob/testing/cypress/e2e/01_auth_and_session.cy.js
+- Link Kode Sumber 2     : https://github.com/dwiferdi-292/SmartKasir-Mobile-App./blob/testing/cypress/e2e/02_pos_catalog_cart_checkout.cy.js
+- Link Kode Sumber 3     : https://github.com/dwiferdi-292/SmartKasir-Mobile-App./blob/testing/cypress/e2e/03_orders_stock_and_admin.cy.js
+- Link Video YouTube     : [ISI LINK YOUTUBE UNLISTED DI SINI]
+- Link Google Drive      : [ISI LINK GOOGLE DRIVE DI SINI]
+
+--------------------------------------------------------------------------------
+BAGIAN C: SKENARIO, PRECONDITION & TRACEABILITY LENGKAP (MODUL 2 -> MODUL 5)
+--------------------------------------------------------------------------------
+Precondition Umum SUT (Modul 2 & 3):
+Server web Laragon (Apache & MySQL) aktif; database smartkasir memuat akun default (kasir@smartkasir.com, admin@smartkasir.com, owner@smartkasir.com) dan katalog produk; aplikasi dapat diakses di http://localhost/SMARTKASIR.
+
+1. Spec 1: 01_auth_and_session.cy.js (TC-AUTH-001) - 6 tests (21s)
+   - Feature Set Modul 2   : FS-001 (Cashier Authentication), FS-006 (Stock Management & Session - bagian Session/Logout), serta FS-008 (Validasi Akun/Registrasi)
+   - Test Condition Modul 2: TCond-001 (RQ-001), TCond-002 (RQ-002), TCond-011 (RQ-012)
+   - Daftar Test:
+     * TC-AUT-01 (5634ms): Login Kasir Valid (kasir@smartkasir.com -> /kasir/pos.php, #searchProduct visible).
+     * TC-AUT-02 (2540ms): Login Gagal password salah -> index.php?error= ("Email atau Password salah").
+     * TC-REG-01 (2890ms): Registrasi email duplikat (kasir@smartkasir.com di /register.php) -> ditolak ("Email sudah terdaftar").
+     * TC-AUT-03 (2043ms): Logout Kasir (TCond-011 / RQ-012, klik .btn-logout) -> sesi diakhiri & kembali ke /index.php.
+     * TC-AUT-04 (2558ms): Login Admin RBAC (admin@smartkasir.com) -> /admin/dashboard.php.
+     * TC-AUT-05 (5343ms): Login Owner RBAC (owner@smartkasir.com) -> /owner/dashboard.php ("AI Prediksi Esok" visible).
+
+2. Spec 2: 02_pos_catalog_cart_checkout.cy.js (TC-POS-001) - 7 tests (30s)
+   - Feature Set Modul 2   : FS-002 (Product Catalog & Search), FS-003 (Cart & Stock Boundary Management), FS-004 (Checkout & Payment Processing)
+   - Test Condition Modul 2: TCond-003 (RQ-003), TCond-004 (RQ-004), TCond-005 (RQ-005), TCond-006 (RQ-006), TCond-007 (RQ-007, RQ-009), TCond-008 (RQ-008)
+   - Daftar Test:
+     * TC-POS-01 (3108ms) : Pencarian Katalog Produk (TCond-003: ketik "Latte" di #searchProduct).
+     * TC-POS-02 (1918ms) : Tambah ke Keranjang (TCond-004: klik produk tersedia, #cartTotalInput > 0).
+     * TC-POS-03 (2025ms) : Batas Kuantitas Stok (TCond-006: input 9999 -> window:alert & qty dibatasi max stok).
+     * TC-POS-04 (3416ms) : Pembayaran Tunai Kurang (TCond-008: bayar Rp 100 -> pos.php?error= "Uang diterima kurang dari total bayar!").
+     * TC-POS-05 (2903ms) : Checkout Tunai Valid (TCond-007: bayar cukup -> print.php?id=... tampil .receipt "INV-").
+     * TC-POS-06 (2990ms) : Checkout QRIS Valid (TCond-007: QRIS bayar pas -> .receipt "QRIS / Transfer" & "Rp 0").
+     * TC-POS-07 (13426ms): Produk Stok Habis (TCond-005: buat produk uji stok 0, klik .product-card.disabled bertanda "Habis", pastikan #cartItems tetap 0, lalu cleanup).
+
+3. Spec 3: 03_orders_stock_and_admin.cy.js (TC-BACKOFFICE-001) - 4 tests (28s)
+   - Feature Set Modul 2   : FS-005 (Order History & Reprint), FS-006 (Stock Management & Session - bagian Stock), FS-007 (Master Produk Admin)
+   - Test Condition Modul 2: TCond-009 (RQ-010), TCond-010 (RQ-011)
+   - Daftar Test:
+     * TC-ORD-01 (11318ms): Filter Riwayat Pemesanan (TCond-009: /kasir/orders.php?range=today menampilkan transaksi & KPI).
+     * TC-ORD-02 (4598ms) : Cetak Ulang Struk / Reprint Receipt (TCond-009: klik tombol "Struk" di riwayat -> print.php?id=... tampil .receipt "SMARTKASIR" & "INV-").
+     * TC-STK-01 (6358ms) : Quick Restock Kasir (TCond-010: tambah +5 unit via #restockModal -> pesan sukses & tercatat di ?tab=logs).
+     * TC-ADM-01 (6182ms) : Master Produk Admin (/admin/products.php tambah produk uji unik, verifikasi tampil, lalu hapus/cleanup).
+
+--------------------------------------------------------------------------------
+BAGIAN D: OUTPUT TERMINAL LENGKAP `npx cypress run` (17 TESTS, 17 PASSING)
+--------------------------------------------------------------------------------
+====================================================================================================
+  Cypress:        13.17.0
+  Browser:        Electron 118 (headless)
+  Node Version:   v22.19.0 (C:\Program Files\nodejs\node.exe)
+  Specs:          3 found (01_auth_and_session.cy.js, 02_pos_catalog_cart_checkout.cy.js, 03_orders_stock_and_admin.cy.js)
+====================================================================================================
+
+  Running:  01_auth_and_session.cy.js                                                       (1 of 3)
+  TC-AUTH-001 - Autentikasi, Registrasi, & Manajemen Sesi (FS-001 & FS-008)
+    [PASS] 1. Login Kasir Valid: kasir masuk dengan kredensial benar dan diarahkan ke halaman POS (5634ms)
+    [PASS] 2. Login Gagal: kasir memasukkan password salah dan menerima notifikasi error (2540ms)
+    [PASS] 3. Registrasi Email Duplikat: pendaftar baru menggunakan email terdaftar dan ditolak (2890ms)
+    [PASS] 4. Logout Kasir: kasir menekan tombol Keluar dan sesi kembali ke halaman login (2043ms)
+    [PASS] 5. Login Admin RBAC: admin masuk dan diarahkan ke dashboard administrasi (2558ms)
+    [PASS] 6. Login Owner RBAC: owner masuk dan diarahkan ke dashboard ringkasan eksekutif (5343ms)
+  6 passing (21s) | Duration: 21 seconds | Screenshots: 6 | Video: cypress/videos/01_auth_and_session.cy.js.mp4
+
+  Running:  02_pos_catalog_cart_checkout.cy.js                                              (2 of 3)
+  TC-POS-001 - Katalog, Keranjang, Batas Stok, & Checkout POS (FS-002, FS-003, FS-004)
+    [PASS] 1. Pencarian Katalog Produk: kasir mencari kata kunci 'Latte' dan daftar produk tersaring (3108ms)
+    [PASS] 2. Tambah ke Keranjang: kasir memilih satu produk tersedia dan total tagihan terhitung otomatis (1918ms)
+    [PASS] 3. Batas Kuantitas Stok: kasir menginput kuantitas melebihi stok dan sistem membatasi dengan alert (2025ms)
+    [PASS] 4. Pembayaran Tunai Kurang: kasir membayar di bawah total belanja dan transaksi ditolak (3416ms)
+    [PASS] 5. Checkout Tunai Valid: kasir membayar cukup dan halaman struk transaksi tampil (2903ms)
+    [PASS] 6. Checkout QRIS / Non-Tunai Valid: kasir membayar pas via QRIS dan struk tercatat (2990ms)
+    [PASS] 7. Produk Stok Habis (TCond-005): kasir mengklik produk stok 0 dan sistem memblokir masuk keranjang (13426ms)
+  7 passing (30s) | Duration: 30 seconds | Screenshots: 7 | Video: cypress/videos/02_pos_catalog_cart_checkout.cy.js.mp4
+
+  Running:  03_orders_stock_and_admin.cy.js                                                 (3 of 3)
+  TC-BACKOFFICE-001 - Riwayat Pemesanan, Stok Kasir, & Master Produk (FS-005, FS-006, FS-007)
+    [PASS] 1. Filter Riwayat Pemesanan: kasir memfilter transaksi hari ini dan daftar transaksi tampil (11318ms)
+    [PASS] 2. Cetak Ulang Struk (TCond-009): kasir membuka struk ulang dari riwayat pemesanan (4598ms)
+    [PASS] 3. Quick Restock Kasir: kasir menambah stok produk dan notifikasi sukses serta log tercatat (6358ms)
+    [PASS] 4. Master Produk Admin: admin menambahkan produk baru valid lalu membersihkannya kembali (6182ms)
+  4 passing (29s) | Duration: 28 seconds | Screenshots: 4 | Video: cypress/videos/03_orders_stock_and_admin.cy.js.mp4
+
+====================================================================================================
+  (Run Finished)
+  - 01_auth_and_session.cy.js          : 00:21 | 6 tests | 6 passing | 0 failing
+  - 02_pos_catalog_cart_checkout.cy.js : 00:30 | 7 tests | 7 passing | 0 failing
+  - 03_orders_stock_and_admin.cy.js    : 00:28 | 4 tests | 4 passing | 0 failing
+  - Total                              : 01:20 | 17 tests | 17 passing | 0 failing
+====================================================================================================
+
+--------------------------------------------------------------------------------
+BAGIAN E: ESTIMASI WAKTU MANUAL VS AUTOMATED TESTING (BAB 7 - 17 TEST)
+--------------------------------------------------------------------------------
+1. TC-AUTH-001 (6 test)       : Manual ~4-5 menit  vs Automated 21 detik (00:21)
+2. TC-POS-001 (7 test)        : Manual ~6-7 menit  vs Automated 30 detik (00:30)
+3. TC-BACKOFFICE-001 (4 test) : Manual ~5-6 menit  vs Automated 28 detik (00:28)
+Total (17 Test):
+- Estimasi Pengujian Manual    : ~15-18 menit (+/- 960 detik) sekali siklus regresi
+- Eksekusi Automated (Cypress) : 80 detik (01:20)
+- Penghematan Waktu            : ~14-16 menit (~92% lebih cepat)
+================================================================================

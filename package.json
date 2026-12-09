@@ -1,0 +1,15 @@
+{
+  "name": "smartkasir-e2e-cypress",
+  "version": "1.0.0",
+  "description": "Automated End-to-End Testing Suite untuk SmartKasir POS (Modul 5 SQA - UMM Informatics Laboratory)",
+  "scripts": {
+    "cy:open": "cypress open",
+    "cy:run": "cypress run --browser chrome",
+    "cy:run:electron": "cypress run"
+  },
+  "author": "Muchammad Dwi Ferdi Ilham Arifin (202310370311292)",
+  "license": "ISC",
+  "devDependencies": {
+    "cypress": "^13.17.0"
+  }
+}
